@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Upload & Save</title>
+</head>
+<body>
+    <h2>CSV Upload & Save</h2>
+
+    <!-- CSV Upload -->
+    <input type="file" id="csvFile" accept=".csv">
+    <button onclick="readCSV()">Upload CSV</button>
+    <button onclick="saveCSV()">Save CSV</button>
+
+    <!-- Display CSV content -->
+    <pre id="csvContent" style="background:#f0f0f0; padding:10px; margin-top:10px;"></pre>
+
+    <script>
+        let csvData = ""; // Uploaded CSV data store korar jonno
+
+        function readCSV() {
+            const file = document.getElementById('csvFile').files[0];
+            if (!file) {
+                alert("Please select a CSV file first!");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                csvData = e.target.result;
+                document.getElementById('csvContent').textContent = csvData;
+                alert("CSV uploaded successfully!");
+            }
+            reader.readAsText(file);
+        }
+
+        function saveCSV() {
+            if (!csvData) {
+                alert("No CSV data to save!");
+                return;
+            }
+            const blob = new Blob([csvData], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = "saved_file.csv"; // Download name
+            link.click();
+        }
+    </script>
+</body>
+</html>
